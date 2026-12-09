@@ -39,7 +39,7 @@
       "img": "https://opengraph.githubassets.com/1/obra/superpowers",
       "url": "https://github.com/obra/superpowers",
       "title": "obra/superpowers",
-      "desc": "An agentic skills framework & software development methodology that works. · ★ 335.081",
+      "desc": "An agentic skills framework & software development methodology that works.",
       "cat": "tool",
       "tags": [
         "ai",
@@ -49,7 +49,8 @@
         "sdlc",
         "shell"
       ],
-      "type": "repo"
+      "type": "repo",
+      "stars": 335099
     },
     {
       "id": "01tl45th",
@@ -58,7 +59,7 @@
       "img": "https://opengraph.githubassets.com/1/JuliusBrussee/caveman",
       "url": "https://github.com/juliusbrussee/caveman",
       "title": "JuliusBrussee/caveman",
-      "desc": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable. · ★ 125.664",
+      "desc": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
       "cat": "llm",
       "tags": [
         "ai",
@@ -68,7 +69,8 @@
         "claude-code",
         "go"
       ],
-      "type": "repo"
+      "type": "repo",
+      "stars": 125672
     },
     {
       "id": "gekknra1",
@@ -77,7 +79,7 @@
       "img": "https://opengraph.githubassets.com/1/microsoft/playwright-cli",
       "url": "https://github.com/microsoft/playwright-cli",
       "title": "microsoft/playwright-cli",
-      "desc": "CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots. · ★ 15.730",
+      "desc": "CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots.",
       "cat": "tool",
       "tags": [
         "playwright",
@@ -85,7 +87,8 @@
         "cli",
         "git"
       ],
-      "type": "repo"
+      "type": "repo",
+      "stars": 15732
     },
     {
       "id": "ikg6lv8x",
@@ -94,7 +97,7 @@
       "img": "https://opengraph.githubassets.com/1/Leonxlnx/taste-skill",
       "url": "https://github.com/Leonxlnx/taste-skill",
       "title": "Leonxlnx/taste-skill",
-      "desc": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages · ★ 127.237",
+      "desc": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "cat": "web",
       "tags": [
         "agent-skills",
@@ -104,7 +107,8 @@
         "codex",
         "javascript"
       ],
-      "type": "repo"
+      "type": "repo",
+      "stars": 127259
     },
     {
       "id": "zxni30ai",
@@ -113,12 +117,13 @@
       "img": "https://opengraph.githubassets.com/1/greensock/gsap-skills",
       "url": "https://github.com/greensock/gsap-skills",
       "title": "greensock/gsap-skills",
-      "desc": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and… · ★ 19.708",
+      "desc": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and…",
       "cat": "agent",
       "tags": [
         "agent"
       ],
-      "type": "repo"
+      "type": "repo",
+      "stars": 19709
     }
   ]
 }

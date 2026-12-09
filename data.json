@@ -1,11 +1,55 @@
 {
   "cats": [
-    { "id": "llm", "name": "LLM & Model", "color": "#7c3aed" },
-    { "id": "agent", "name": "Agent & MCP", "color": "#db2777" },
-    { "id": "ml", "name": "Machine Learning", "color": "#0891b2" },
-    { "id": "tool", "name": "Công cụ Dev", "color": "#059669" },
-    { "id": "web", "name": "Web & Frontend", "color": "#d97706" },
-    { "id": "learn", "name": "Học tập & Bài viết", "color": "#2563eb" }
+    {
+      "id": "llm",
+      "name": "LLM & Model",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "agent",
+      "name": "Agent & MCP",
+      "color": "#db2777"
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "color": "#0891b2"
+    },
+    {
+      "id": "tool",
+      "name": "Công cụ Dev",
+      "color": "#059669"
+    },
+    {
+      "id": "web",
+      "name": "Web & Frontend",
+      "color": "#d97706"
+    },
+    {
+      "id": "learn",
+      "name": "Học tập & Bài viết",
+      "color": "#2563eb"
+    }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "lrwetpfk",
+      "fav": false,
+      "ts": 1796785952400,
+      "img": "https://opengraph.githubassets.com/1/obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "title": "obra/superpowers",
+      "desc": "An agentic skills framework & software development methodology that works. · ★ 335.081",
+      "cat": "tool",
+      "tags": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "shell"
+      ],
+      "type": "repo"
+    }
+  ]
 }

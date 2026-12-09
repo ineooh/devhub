@@ -69,6 +69,23 @@
         "go"
       ],
       "type": "repo"
+    },
+    {
+      "id": "gekknra1",
+      "fav": false,
+      "ts": 1796786310099,
+      "img": "https://opengraph.githubassets.com/1/microsoft/playwright-cli",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "title": "microsoft/playwright-cli",
+      "desc": "CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots. · ★ 15.730",
+      "cat": "tool",
+      "tags": [
+        "playwright",
+        "typescript",
+        "cli",
+        "git"
+      ],
+      "type": "repo"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "cats": [
+    { "id": "llm", "name": "LLM & Model", "color": "#7c3aed" },
+    { "id": "agent", "name": "Agent & MCP", "color": "#db2777" },
+    { "id": "ml", "name": "Machine Learning", "color": "#0891b2" },
+    { "id": "tool", "name": "Công cụ Dev", "color": "#059669" },
+    { "id": "web", "name": "Web & Frontend", "color": "#d97706" },
+    { "id": "learn", "name": "Học tập & Bài viết", "color": "#2563eb" }
+  ],
+  "items": []
+}

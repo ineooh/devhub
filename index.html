@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevHub – Kho liên kết AI & Dev</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2230;--muted:#6b7385;--line:#e3e6ec;--accent:#4f46e5;--accent-t:#fff;--danger:#dc2626}
+[data-theme=dark]{--bg:#0f1218;--card:#181c25;--text:#e6e9f0;--muted:#8b93a7;--line:#2a3040;--accent:#818cf8;--accent-t:#0f1218;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;gap:12px;align-items:center;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;margin-right:auto}
+input,select,textarea,button{font:inherit;color:var(--text)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+button.danger{color:var(--danger)}
+#search{width:300px;max-width:100%}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:20px 24px;max-width:1300px;margin:auto}
+aside{position:sticky;top:76px;align-self:start}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+.cat{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer}
+.cat:hover{background:var(--line)}
+.cat.active{background:var(--accent);color:var(--accent-t)}
+.cat .n{margin-left:auto;font-size:12px;opacity:.7}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--muted);cursor:pointer;margin:2px 4px 2px 0}
+.tag.active{background:var(--accent);color:var(--accent-t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--c,var(--accent))}
+.card h4{margin:0;font-size:15px;word-break:break-word}
+.card h4 a{color:var(--text);text-decoration:none}
+.card h4 a:hover{color:var(--accent);text-decoration:underline}
+.host{font-size:12px;color:var(--muted);word-break:break-all}
+.desc{color:var(--muted);font-size:13.5px;flex:1}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .sp{margin-left:auto}
+.icon{padding:3px 8px;font-size:13px}
+.badge{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--c,var(--accent));color:#fff}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.toolbar select{width:auto}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);width:min(520px,94vw);padding:20px}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 12px;font-size:17px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.star{color:#f59e0b}
+body:not(.is-admin) .adm{display:none!important}
+#sync{font-size:12px;color:var(--muted)}
+.thumb{width:100%;height:140px;object-fit:cover;border-radius:8px;background:var(--line);margin-bottom:4px}
+.thumb.logo{object-fit:contain;padding:24px}
+#status{font-size:12.5px;color:var(--muted);margin-top:4px;min-height:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 DevHub <span style="font-weight:400;color:var(--muted);font-size:13px">Kho liên kết AI & Dev</span></h1>
+  <input id="search" type="search" placeholder="Tìm theo tên, mô tả, tag, URL…  ( / )">
+  <span id="sync"></span>
+  <button class="primary adm" id="addBtn">+ Thêm liên kết</button>
+  <button id="loginBtn">🔑 Chủ sở hữu</button>
+  <button id="themeBtn" title="Đổi giao diện">🌓</button>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="cat active" data-cat="__all"><span>Tất cả</span><span class="n" id="nAll"></span></div>
+    <div class="cat" data-cat="__fav"><span class="star">★</span><span>Yêu thích</span><span class="n" id="nFav"></span></div>
+    <h3>Danh mục</h3>
+    <div id="cats"></div>
+    <button class="adm" style="margin-top:8px;width:100%" id="catBtn">⚙ Quản lý danh mục</button>
+    <h3>Tags</h3>
+    <div id="tags"></div>
+    <h3>Dữ liệu</h3>
+    <div class="row">
+      <button id="exportBtn">Xuất JSON</button>
+      <button id="importBtn" class="adm">Nhập JSON</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <select id="typeFilter">
+        <option value="">Mọi loại</option>
+        <option value="repo">Repo GitHub</option>
+        <option value="link">Liên kết</option>
+      </select>
+      <select id="sort">
+        <option value="new">Mới nhất</option>
+        <option value="old">Cũ nhất</option>
+        <option value="az">Tên A→Z</option>
+      </select>
+      <span id="count" style="color:var(--muted)"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Chưa có mục nào. Bấm “+ Thêm liên kết” để bắt đầu.</div>
+  </main>
+</div>
+
+<dialog id="itemDlg">
+  <form method="dialog" id="itemForm">
+    <h2 id="itemTitle">Thêm liên kết</h2>
+    <label>URL *</label>
+    <input id="fUrl" type="url" required pattern="https?://.+" placeholder="Dán link vào đây – tự điền tiêu đề, mô tả, ảnh, danh mục">
+    <div id="status"></div>
+    <input id="fImg" type="hidden">
+    <label>Tiêu đề</label>
+    <input id="fTitle" placeholder="Tự điền từ URL nếu để trống">
+    <label>Mô tả / ghi chú</label>
+    <textarea id="fDesc" rows="3"></textarea>
+    <label>Danh mục</label>
+    <select id="fCat"></select>
+    <label>Tags (cách nhau bằng dấu phẩy)</label>
+    <input id="fTags" placeholder="llm, agent, python">
+    <div class="actions">
+      <button type="button" id="cancelItem">Huỷ</button>
+      <button class="primary" type="submit">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="catDlg">
+  <h2>Quản lý danh mục</h2>
+  <div id="catList"></div>
+  <label>Thêm danh mục mới</label>
+  <div class="row">
+    <input id="newCatName" placeholder="Tên danh mục" style="flex:1">
+    <input id="newCatColor" type="color" value="#4f46e5" style="width:50px;padding:2px">
+    <button class="primary" id="addCat">Thêm</button>
+  </div>
+  <div class="actions"><button id="closeCat">Đóng</button></div>
+</dialog>
+
+<dialog id="loginDlg">
+  <form id="loginForm">
+    <h2>Đăng nhập chủ sở hữu</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0">Chỉ người có token ghi vào repo mới sửa được. Token chỉ lưu trong trình duyệt này.</p>
+    <label>Repo (tên-github/tên-repo)</label>
+    <input id="lRepo" required placeholder="ten-ban/devhub">
+    <label>Branch</label>
+    <input id="lBranch" value="main">
+    <label>File dữ liệu</label>
+    <input id="lPath" value="data.json">
+    <label>Fine-grained token (Contents: Read and write, chỉ cho repo này)</label>
+    <input id="lToken" type="password" required autocomplete="off">
+    <div id="lErr" style="color:var(--danger);font-size:13px;margin-top:6px"></div>
+    <div class="actions">
+      <button type="button" id="lCancel">Huỷ</button>
+      <button class="primary" type="submit">Đăng nhập</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY='devhub.v1';
+const defaultCats=[
+  {id:'llm',name:'LLM & Model',color:'#7c3aed'},
+  {id:'agent',name:'Agent & MCP',color:'#db2777'},
+  {id:'ml',name:'Machine Learning',color:'#0891b2'},
+  {id:'tool',name:'Công cụ Dev',color:'#059669'},
+  {id:'web',name:'Web & Frontend',color:'#d97706'},
+  {id:'learn',name:'Học tập & Bài viết',color:'#2563eb'},
+];
+let db=load();
+let state={cat:'__all',tag:null,q:'',type:'',sort:'new',editing:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function load(){
+  return {cats:defaultCats,items:[
+    {id:uid(),url:'https://github.com/anthropics/anthropic-sdk-python',title:'anthropics/anthropic-sdk-python',desc:'SDK Python chính thức cho Claude API.',cat:'llm',tags:['sdk','python'],fav:true,type:'repo',ts:Date.now()},
+    {id:uid(),url:'https://github.com/modelcontextprotocol/servers',title:'modelcontextprotocol/servers',desc:'Tập hợp MCP server mẫu.',cat:'agent',tags:['mcp'],fav:false,type:'repo',ts:Date.now()-1}
+  ]};
+}
+function save(){scheduleSync()}
+function uid(){return Math.random().toString(36).slice(2,10)}
+const catOf=id=>db.cats.find(c=>c.id===id)||{name:'Chưa phân loại',color:'#6b7385'};
+const isRepo=u=>/^https?:\/\/(www\.)?(github|gitlab|huggingface)\.(com|co)\/[^/]+\/[^/]+/i.test(u);
+function guessTitle(u){
+  try{const x=new URL(u);const p=x.pathname.split('/').filter(Boolean);
+    if(isRepo(u))return p.slice(0,2).join('/');
+    return x.hostname.replace(/^www\./,'')+(p.length?' / '+p[p.length-1]:'')}catch(e){return u}
+}
+
+function filtered(){
+  const q=state.q.toLowerCase();
+  let r=db.items.filter(i=>{
+    if(state.cat==='__fav'&&!i.fav)return false;
+    if(!['__all','__fav'].includes(state.cat)&&i.cat!==state.cat)return false;
+    if(state.tag&&!i.tags.includes(state.tag))return false;
+    if(state.type&&i.type!==state.type)return false;
+    if(q&&!(i.title+' '+i.desc+' '+i.url+' '+i.tags.join(' ')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  r.sort((a,b)=>state.sort==='az'?a.title.localeCompare(b.title):state.sort==='old'?a.ts-b.ts:b.ts-a.ts);
+  return r;
+}
+
+function render(){
+  $('#nAll').textContent=db.items.length;
+  $('#nFav').textContent=db.items.filter(i=>i.fav).length;
+  $('#cats').innerHTML=db.cats.map(c=>`<div class="cat ${state.cat===c.id?'active':''}" data-cat="${c.id}"><span class="dot" style="background:${c.color}"></span><span>${esc(c.name)}</span><span class="n">${db.items.filter(i=>i.cat===c.id).length}</span></div>`).join('');
+  document.querySelectorAll('aside .cat').forEach(e=>e.classList.toggle('active',e.dataset.cat===state.cat));
+  const tc={};db.items.forEach(i=>i.tags.forEach(t=>tc[t]=(tc[t]||0)+1));
+  $('#tags').innerHTML=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span class="tag ${state.tag===t?'active':''}" data-tag="${esc(t)}">#${esc(t)} ${n}</span>`).join('')||'<span style="color:var(--muted);font-size:13px">Chưa có tag</span>';
+  const items=filtered();
+  $('#count').textContent=items.length+' mục';
+  $('#empty').hidden=items.length>0;
+  $('#empty').textContent=canEdit()?'Chưa có mục nào. Bấm “+ Thêm liên kết” để bắt đầu.':'Chưa có mục nào.';
+  $('#grid').innerHTML=items.map(i=>{const c=catOf(i.cat);let host='';try{host=new URL(i.url).hostname}catch(e){}
+    return `<div class="card" style="--c:${c.color}" data-id="${i.id}">
+      ${i.img?`<img class="thumb ${/s2\/favicons/.test(i.img)?'logo':''}" src="${esc(i.img)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      <div class="row"><span class="badge">${esc(c.name)}</span><span class="host">${i.type==='repo'?'⎇ repo':'🔗'} ${esc(host)}</span>
+        ${canEdit()?`<button class="icon sp" data-act="fav" title="Yêu thích"><span class="${i.fav?'star':''}">${i.fav?'★':'☆'}</span></button>`:(i.fav?'<span class="star sp">★</span>':'')}</div>
+      <h4><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h4>
+      <div class="desc">${esc(i.desc)}</div>
+      <div>${i.tags.map(t=>`<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('')}</div>
+      ${canEdit()?'<div class="row"><button class="icon" data-act="edit">Sửa</button><button class="icon danger" data-act="del">Xoá</button></div>':''}
+    </div>`}).join('');
+}
+
+// events
+document.addEventListener('click',e=>{
+  const cat=e.target.closest('aside .cat');if(cat){state.cat=cat.dataset.cat;render();return}
+  const tag=e.target.closest('.tag');if(tag){state.tag=state.tag===tag.dataset.tag?null:tag.dataset.tag;render();return}
+  const btn=e.target.closest('[data-act]');if(btn&&canEdit()){
+    const id=btn.closest('.card').dataset.id;const it=db.items.find(x=>x.id===id);
+    if(btn.dataset.act==='fav'){it.fav=!it.fav;save();render()}
+    if(btn.dataset.act==='del'&&confirm('Xoá "'+it.title+'"?')){db.items=db.items.filter(x=>x.id!==id);save();render()}
+    if(btn.dataset.act==='edit')openItem(it);
+  }
+});
+$('#search').oninput=e=>{state.q=e.target.value;render()};
+$('#typeFilter').onchange=e=>{state.type=e.target.value;render()};
+$('#sort').onchange=e=>{state.sort=e.target.value;render()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#search').focus()}});
+
+function openItem(it){
+  state.editing=it?it.id:null;
+  $('#itemTitle').textContent=it?'Sửa liên kết':'Thêm liên kết';
+  $('#fCat').innerHTML=db.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#fUrl').value=it?.url||'';$('#fTitle').value=it?.title||'';$('#fDesc').value=it?.desc||'';
+  $('#fTags').value=it?it.tags.join(', '):'';
+  $('#fImg').value=it?.img||'';$('#status').textContent='';
+  dirty={};if(it)dirty={fTitle:1,fDesc:1,fTags:1,fCat:1};
+  $('#fCat').value=it?.cat||(db.cats.some(c=>c.id===state.cat)?state.cat:db.cats[0]?.id);
+  $('#itemDlg').showModal();$('#fUrl').focus();
+}
+$('#addBtn').onclick=()=>openItem(null);
+$('#cancelItem').onclick=()=>$('#itemDlg').close();
+$('#itemForm').onsubmit=e=>{
+  let url=$('#fUrl').value.trim();
+  const tags=[...new Set($('#fTags').value.split(',').map(t=>t.trim().toLowerCase().replace(/^#/,'')).filter(Boolean))];
+  const data={img:$('#fImg').value,url,title:$('#fTitle').value.trim()||guessTitle(url),desc:$('#fDesc').value.trim(),cat:$('#fCat').value,tags,type:isRepo(url)?'repo':'link'};
+  if(state.editing)Object.assign(db.items.find(x=>x.id===state.editing),data);
+  else db.items.push({id:uid(),fav:false,ts:Date.now(),...data});
+  save();render();
+};
+
+// ===== Tự động điền & phân loại =====
+let dirty={};
+['fTitle','fDesc','fTags','fCat'].forEach(id=>$('#'+id).addEventListener('input',()=>dirty[id]=1));
+const KW={
+  llm:['llm','gpt','claude','openai','anthropic','gemini','llama','mistral','transformer','language model','chatbot','prompt','rag','fine-tun','huggingface','embedding','inference','chatgpt'],
+  agent:['agent','mcp','model context protocol','autonomous','langchain','langgraph','crewai','autogen','workflow','tool use','function calling','copilot'],
+  ml:['machine learning','deep learning','pytorch','tensorflow','neural','dataset','kaggle','computer vision','scikit','diffusion','training','nlp','jupyter','data science','cuda'],
+  tool:['cli','docker','git','devops','kubernetes','vscode','terminal','editor','ide','ci/cd','linux','database','postgres','api','sdk','framework','library','automation','self-hosted','open source'],
+  web:['react','vue','svelte','css','html','javascript','typescript','nextjs','next.js','frontend','tailwind','nodejs','node.js','web','ui','browser'],
+  learn:['tutorial','course','guide','learn','blog','roadmap','awesome','book','docs','documentation','article','paper','handbook','cheatsheet','interview','lecture']
+};
+const kwOf=c=>KW[c.id]||c.kw||c.name.toLowerCase().split(/[\s&,\/]+/).filter(w=>w.length>2);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+function scoreCat(c,text,url){
+  let s=0,hits=[];
+  for(const k of kwOf(c)){if(new RegExp('(^|[^a-z0-9])'+reEsc(k),'i').test(text)){s+=k.length>3?2:1;hits.push(k)}}
+  if(c.id==='learn'&&/arxiv\.org|youtube\.com|youtu\.be|medium\.com|dev\.to|substack\.com/i.test(url))s+=3;
+  return {s,hits};
+}
+function classify(text,url){
+  let best=null,bs=0,hits=[];
+  for(const c of db.cats){const r=scoreCat(c,text,url);if(r.s>bs){bs=r.s;best=c;hits=r.hits}}
+  return best?{id:best.id,hits}:null;
+}
+const clip=(s,n)=>{s=(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s};
+async function fetchMeta(url){
+  const u=new URL(url);
+  const m=url.match(/^https?:\/\/(?:www\.)?github\.com\/([^/]+)\/([^/#?]+)/i);
+  if(m){
+    try{
+      const r=await fetch(`https://api.github.com/repos/${m[1]}/${m[2].replace(/\.git$/,'')}`);
+      if(r.ok){const d=await r.json();const topics=d.topics||[];
+        return {title:d.full_name,desc:clip(d.description,180)+(d.stargazers_count?` · ★ ${d.stargazers_count.toLocaleString('vi-VN')}`:''),
+          img:`https://opengraph.githubassets.com/1/${d.full_name}`,tags:[...topics.slice(0,5),d.language].filter(Boolean).map(s=>s.toLowerCase()),extra:topics.join(' ')+' '+(d.language||'')}}
+    }catch(e){}
+  }
+  try{
+    const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent(url));
+    const j=await r.json();
+    if(j.status==='success'){const d=j.data;
+      return {title:clip(d.title,100),desc:clip(d.description,200),img:d.image?.url||d.logo?.url||'',tags:[],extra:''}}
+  }catch(e){}
+  return {title:'',desc:'',img:`https://www.google.com/s2/favicons?domain=${u.hostname}&sz=128`,tags:[],extra:'',partial:true};
+}
+let tmr,seq=0;
+function autoFill(){
+  clearTimeout(tmr);
+  const url=$('#fUrl').value.trim();
+  if(!/^https?:\/\/.+\..+/i.test(url))return;
+  tmr=setTimeout(async()=>{
+    const my=++seq;$('#status').textContent='⏳ Đang phân tích liên kết…';
+    let meta;try{meta=await fetchMeta(url)}catch(e){return $('#status').textContent='Không đọc được liên kết, hãy nhập tay.'}
+    if(my!==seq)return;
+    const title=meta.title||guessTitle(url);
+    if(!dirty.fTitle)$('#fTitle').value=title;
+    if(!dirty.fDesc&&meta.desc)$('#fDesc').value=meta.desc;
+    if(meta.img)$('#fImg').value=meta.img;
+    const cl=classify([title,meta.desc,meta.extra,url].join(' '),url);
+    if(!dirty.fCat&&cl)$('#fCat').value=cl.id;
+    if(!dirty.fTags){const t=[...new Set([...meta.tags,...(cl?cl.hits.slice(0,3):[])])].slice(0,6);$('#fTags').value=t.join(', ')}
+    $('#status').textContent=meta.partial?'⚠ Chỉ lấy được tên miền & icon (trang chặn đọc). Bạn có thể sửa tay.':'✨ Đã tự điền'+(cl?` · gợi ý danh mục: ${catOf(cl.id).name}`:'')+' — bạn vẫn sửa được.';
+  },500);
+}
+$('#fUrl').addEventListener('input',autoFill);
+$('#fUrl').addEventListener('change',autoFill);
+
+// categories
+function renderCatList(){
+  $('#catList').innerHTML=db.cats.map(c=>`<div class="row" style="margin:6px 0" data-cid="${c.id}">
+    <input type="color" value="${c.color}" data-f="color" style="width:46px;padding:2px">
+    <input value="${esc(c.name)}" data-f="name" style="flex:1">
+    <button class="icon danger" data-del>Xoá</button></div>`).join('');
+}
+$('#catBtn').onclick=()=>{renderCatList();$('#catDlg').showModal()};
+$('#closeCat').onclick=()=>{$('#catDlg').close();render()};
+$('#catList').addEventListener('input',e=>{
+  const row=e.target.closest('[data-cid]');const c=db.cats.find(x=>x.id===row.dataset.cid);
+  c[e.target.dataset.f]=e.target.value;save();
+});
+$('#catList').addEventListener('click',e=>{
+  if(!e.target.matches('[data-del]'))return;
+  const id=e.target.closest('[data-cid]').dataset.cid;
+  const n=db.items.filter(i=>i.cat===id).length;
+  if(!confirm(n?`Danh mục có ${n} mục, sẽ thành "Chưa phân loại". Xoá?`:'Xoá danh mục?'))return;
+  db.cats=db.cats.filter(c=>c.id!==id);if(state.cat===id)state.cat='__all';save();renderCatList();render();
+});
+$('#addCat').onclick=()=>{
+  const name=$('#newCatName').value.trim();if(!name)return;
+  db.cats.push({id:uid(),name,color:$('#newCatColor').value});$('#newCatName').value='';
+  save();renderCatList();render();
+};
+
+// import / export
+$('#exportBtn').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
+  a.download='devhub-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(d.items)||!Array.isArray(d.cats))throw 0;
+    if(confirm('Gộp dữ liệu nhập vào hiện tại? (Huỷ = thay thế hoàn toàn)')){
+      d.cats.forEach(c=>{if(!db.cats.some(x=>x.id===c.id))db.cats.push(c)});
+      d.items.forEach(i=>{if(!db.items.some(x=>x.url===i.url))db.items.push(i)});
+    }else db=d;
+    save();render();
+  }catch{alert('File JSON không hợp lệ')}
+  e.target.value='';
+};
+
+// theme
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('devhub.theme',t)}
+setTheme(localStorage.getItem('devhub.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+// ===== Chế độ chủ sở hữu: ghi dữ liệu vào data.json trên GitHub =====
+// Mọi người xem data.json công khai (chỉ đọc). Chỉ người có token ghi repo mới lưu được thay đổi.
+const ADM='devhub.admin';
+let admin=null,loaded=false,sha=null,syncTimer=null;
+const canEdit=()=>!!admin&&loaded;
+const setSync=(t,err)=>{$('#sync').textContent=t;$('#sync').style.color=err?'var(--danger)':'var(--muted)'};
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+const gh=(p,o={})=>fetch('https://api.github.com'+p,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+admin.token,...(o.headers||{})}});
+const filePath=()=>`/repos/${admin.repo}/contents/${admin.path}`;
+function setAdminUI(){
+  document.body.classList.toggle('is-admin',canEdit());
+  $('#loginBtn').textContent=admin?'🔓 Đăng xuất':'🔑 Chủ sở hữu';
+}
+async function pullAdmin(){
+  const r=await gh(`${filePath()}?ref=${encodeURIComponent(admin.branch)}`);
+  if(r.status===404){sha=null;db={cats:defaultCats,items:[]};loaded=true;return}
+  if(!r.ok)throw new Error('GitHub trả về '+r.status);
+  const j=await r.json();sha=j.sha;
+  const d=JSON.parse(b64d(j.content));
+  if(!d.items||!d.cats)throw new Error('data.json sai định dạng');
+  db=d;loaded=true;
+}
+function scheduleSync(){
+  if(!canEdit())return;
+  setSync('● Chưa lưu…');clearTimeout(syncTimer);syncTimer=setTimeout(()=>push(true),1200);
+}
+async function push(retry){
+  if(!canEdit())return;
+  setSync('⏳ Đang lưu lên GitHub…');
+  try{
+    const body={message:'Update DevHub data',content:b64e(JSON.stringify(db,null,2)),branch:admin.branch};
+    if(sha)body.sha=sha;
+    const r=await gh(filePath(),{method:'PUT',body:JSON.stringify(body)});
+    if((r.status===409||r.status===422)&&retry){
+      const g=await gh(`${filePath()}?ref=${encodeURIComponent(admin.branch)}`);
+      if(g.ok){sha=(await g.json()).sha;return push(false)}
+    }
+    if(!r.ok)throw new Error(r.status===401||r.status===403?'token sai, hết hạn hoặc thiếu quyền':'lỗi '+r.status);
+    sha=(await r.json()).content.sha;
+    setSync('✓ Đã lưu · trang công khai cập nhật sau ~1 phút');
+  }catch(err){setSync('⚠ Lưu thất bại: '+err.message,1)}
+}
+async function loadPublic(){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const d=await r.json();if(d.items&&d.cats)db=d}
+  }catch(e){}
+  render();
+}
+async function init(){
+  try{admin=JSON.parse(localStorage.getItem(ADM))}catch(e){}
+  if(admin){
+    try{await pullAdmin();setSync('✓ Đã kết nối GitHub')}
+    catch(e){setSync('⚠ Không tải được dữ liệu (chỉ xem): '+e.message,1);admin.readonly=true}
+    if(!loaded)await loadPublic();
+  }else await loadPublic();
+  setAdminUI();render();
+}
+$('#loginBtn').onclick=()=>{
+  if(admin){
+    admin=null;loaded=false;localStorage.removeItem(ADM);setSync('');
+    setAdminUI();loadPublic();return;
+  }
+  $('#lErr').textContent='';$('#loginDlg').showModal();
+};
+$('#lCancel').onclick=()=>$('#loginDlg').close();
+$('#loginForm').onsubmit=async e=>{
+  e.preventDefault();
+  const cfg={repo:$('#lRepo').value.trim(),branch:$('#lBranch').value.trim()||'main',path:$('#lPath').value.trim()||'data.json',token:$('#lToken').value.trim()};
+  admin=cfg;loaded=false;$('#lErr').textContent='⏳ Đang kiểm tra…';
+  try{
+    const r=await gh('/repos/'+cfg.repo);
+    if(!r.ok)throw new Error('Không truy cập được repo (sai token hoặc tên repo)');
+    const j=await r.json();
+    if(!j.permissions||!j.permissions.push)throw new Error('Token này không có quyền ghi vào repo');
+    await pullAdmin();
+    localStorage.setItem(ADM,JSON.stringify(cfg));
+    $('#lToken').value='';$('#loginDlg').close();
+    setAdminUI();render();setSync('✓ Đã kết nối GitHub');
+  }catch(err){admin=null;loaded=false;$('#lErr').textContent=err.message}
+};
+init();
+</script>
+</body>
+</html>

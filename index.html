@@ -418,7 +418,11 @@ async function push(retry){
       const g=await gh(`${filePath()}?ref=${encodeURIComponent(admin.branch)}`);
       if(g.ok){sha=(await g.json()).sha;return push(false)}
     }
-    if(!r.ok)throw new Error(r.status===401||r.status===403?'token sai, hết hạn hoặc thiếu quyền':'lỗi '+r.status);
+    if(!r.ok){
+      let m='';try{m=(await r.json()).message||''}catch(e){}
+      const hint=r.status===401?'token sai hoặc hết hạn':r.status===403?'token thiếu quyền Contents: Read and write':r.status===404?'không thấy repo/branch hoặc token không có quyền ghi':'';
+      throw new Error(`${r.status} ${hint}${m?' ('+m+')':''}`.trim());
+    }
     sha=(await r.json()).content.sha;
     setSync('✓ Đã lưu · trang công khai cập nhật sau ~1 phút');
   }catch(err){setSync('⚠ Lưu thất bại: '+err.message,1)}

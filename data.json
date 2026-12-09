@@ -105,6 +105,20 @@
         "javascript"
       ],
       "type": "repo"
+    },
+    {
+      "id": "zxni30ai",
+      "fav": false,
+      "ts": 1796786420568,
+      "img": "https://opengraph.githubassets.com/1/greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "title": "greensock/gsap-skills",
+      "desc": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and… · ★ 19.708",
+      "cat": "agent",
+      "tags": [
+        "agent"
+      ],
+      "type": "repo"
     }
   ]
 }

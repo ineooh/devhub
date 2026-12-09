@@ -80,6 +80,7 @@ body:not(.is-admin) .adm{display:none!important}
     <div class="row">
       <button id="exportBtn">Xuất JSON</button>
       <button id="importBtn" class="adm">Nhập JSON</button>
+      <button id="starsBtn" class="adm" title="Lấy lại số sao mới nhất từ GitHub cho mọi repo">↻ Cập nhật số sao</button>
     </div>
     <input type="file" id="importFile" accept=".json" hidden>
   </aside>
@@ -95,6 +96,7 @@ body:not(.is-admin) .adm{display:none!important}
         <option value="new">Mới nhất</option>
         <option value="old">Cũ nhất</option>
         <option value="az">Tên A→Z</option>
+        <option value="stars">★ Nhiều sao nhất</option>
       </select>
       <span id="count" style="color:var(--muted)"></span>
     </div>
@@ -110,6 +112,7 @@ body:not(.is-admin) .adm{display:none!important}
     <input id="fUrl" type="url" required pattern="https?://.+" placeholder="Dán link vào đây – tự điền tiêu đề, mô tả, ảnh, danh mục">
     <div id="status"></div>
     <input id="fImg" type="hidden">
+    <input id="fStars" type="hidden">
     <label>Tiêu đề</label>
     <input id="fTitle" placeholder="Tự điền từ URL nếu để trống">
     <label>Mô tả / ghi chú</label>
@@ -198,7 +201,8 @@ function filtered(){
     if(q&&!(i.title+' '+i.desc+' '+i.url+' '+i.tags.join(' ')).toLowerCase().includes(q))return false;
     return true;
   });
-  r.sort((a,b)=>state.sort==='az'?a.title.localeCompare(b.title):state.sort==='old'?a.ts-b.ts:b.ts-a.ts);
+  const st=i=>i.stars==null?-1:i.stars; // mục không có số sao xuống cuối
+  r.sort((a,b)=>state.sort==='az'?a.title.localeCompare(b.title):state.sort==='old'?a.ts-b.ts:state.sort==='stars'?(st(b)-st(a))||(b.ts-a.ts):b.ts-a.ts);
   return r;
 }
 
@@ -216,7 +220,7 @@ function render(){
   $('#grid').innerHTML=items.map(i=>{const c=catOf(i.cat);let host='';try{host=new URL(i.url).hostname}catch(e){}
     return `<div class="card" style="--c:${c.color}" data-id="${i.id}">
       ${i.img?`<img class="thumb ${/s2\/favicons/.test(i.img)?'logo':''}" src="${esc(i.img)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
-      <div class="row"><span class="badge">${esc(c.name)}</span><span class="host">${i.type==='repo'?'⎇ repo':'🔗'} ${esc(host)}</span>
+      <div class="row"><span class="badge">${esc(c.name)}</span><span class="host">${i.type==='repo'?'⎇ repo':'🔗'} ${esc(host)}</span>${i.stars!=null?`<span class="host"><span class="star">★</span> ${Number(i.stars).toLocaleString('vi-VN')}</span>`:''}
         ${canEdit()?`<button class="icon sp" data-act="fav" title="Yêu thích"><span class="${i.fav?'star':''}">${i.fav?'★':'☆'}</span></button>`:(i.fav?'<span class="star sp">★</span>':'')}</div>
       <h4><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h4>
       <div class="desc">${esc(i.desc)}</div>
@@ -247,7 +251,7 @@ function openItem(it){
   $('#fCat').innerHTML=db.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
   $('#fUrl').value=it?.url||'';$('#fTitle').value=it?.title||'';$('#fDesc').value=it?.desc||'';
   $('#fTags').value=it?it.tags.join(', '):'';
-  $('#fImg').value=it?.img||'';$('#status').textContent='';
+  $('#fImg').value=it?.img||'';$('#fStars').value=it?.stars??'';$('#status').textContent='';
   dirty={};if(it)dirty={fTitle:1,fDesc:1,fTags:1,fCat:1};
   $('#fCat').value=it?.cat||(db.cats.some(c=>c.id===state.cat)?state.cat:db.cats[0]?.id);
   $('#itemDlg').showModal();$('#fUrl').focus();
@@ -257,7 +261,7 @@ $('#cancelItem').onclick=()=>$('#itemDlg').close();
 $('#itemForm').onsubmit=e=>{
   let url=$('#fUrl').value.trim();
   const tags=[...new Set($('#fTags').value.split(',').map(t=>t.trim().toLowerCase().replace(/^#/,'')).filter(Boolean))];
-  const data={img:$('#fImg').value,url,title:$('#fTitle').value.trim()||guessTitle(url),desc:$('#fDesc').value.trim(),cat:$('#fCat').value,tags,type:isRepo(url)?'repo':'link'};
+  const data={img:$('#fImg').value,stars:$('#fStars').value===''?null:Number($('#fStars').value),url,title:$('#fTitle').value.trim()||guessTitle(url),desc:$('#fDesc').value.trim(),cat:$('#fCat').value,tags,type:isRepo(url)?'repo':'link'};
   if(state.editing)Object.assign(db.items.find(x=>x.id===state.editing),data);
   else db.items.push({id:uid(),fav:false,ts:Date.now(),...data});
   save();render();
@@ -295,7 +299,7 @@ async function fetchMeta(url){
     try{
       const r=await fetch(`https://api.github.com/repos/${m[1]}/${m[2].replace(/\.git$/,'')}`);
       if(r.ok){const d=await r.json();const topics=d.topics||[];
-        return {title:d.full_name,desc:clip(d.description,180)+(d.stargazers_count?` · ★ ${d.stargazers_count.toLocaleString('vi-VN')}`:''),
+        return {title:d.full_name,desc:clip(d.description,180),stars:d.stargazers_count,
           img:`https://opengraph.githubassets.com/1/${d.full_name}`,tags:[...topics.slice(0,5),d.language].filter(Boolean).map(s=>s.toLowerCase()),extra:topics.join(' ')+' '+(d.language||'')}}
     }catch(e){}
   }
@@ -320,12 +324,34 @@ function autoFill(){
     if(!dirty.fTitle)$('#fTitle').value=title;
     if(!dirty.fDesc&&meta.desc)$('#fDesc').value=meta.desc;
     if(meta.img)$('#fImg').value=meta.img;
+    $('#fStars').value=meta.stars??'';
     const cl=classify([title,meta.desc,meta.extra,url].join(' '),url);
     if(!dirty.fCat&&cl)$('#fCat').value=cl.id;
     if(!dirty.fTags){const t=[...new Set([...meta.tags,...(cl?cl.hits.slice(0,3):[])])].slice(0,6);$('#fTags').value=t.join(', ')}
     $('#status').textContent=meta.partial?'⚠ Chỉ lấy được tên miền & icon (trang chặn đọc). Bạn có thể sửa tay.':'✨ Đã tự điền'+(cl?` · gợi ý danh mục: ${catOf(cl.id).name}`:'')+' — bạn vẫn sửa được.';
   },500);
 }
+// Lấy lại số sao cho mọi repo GitHub đã lưu (dùng token chủ sở hữu để có hạn mức cao hơn)
+$('#starsBtn').onclick=async()=>{
+  if(!canEdit())return;
+  const repos=db.items.filter(i=>/^https?:\/\/(?:www\.)?github\.com\/[^/]+\/[^/#?]+/i.test(i.url));
+  if(!repos.length)return setSync('Chưa có repo GitHub nào.');
+  let ok=0,fail=0;
+  for(let n=0;n<repos.length;n++){
+    const it=repos[n];setSync(`⏳ Đang cập nhật sao ${n+1}/${repos.length}…`);
+    const m=it.url.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+    try{
+      const r=await gh(`/repos/${m[1]}/${m[2].replace(/\.git$/,'')}`);
+      if(!r.ok)throw 0;
+      const d=await r.json();
+      it.stars=d.stargazers_count;
+      it.desc=it.desc.replace(/\s*·\s*★\s*[\d.,]+\s*$/,''); // bỏ số sao cũ ghi trong mô tả
+      ok++;
+    }catch(e){fail++}
+  }
+  save();render();
+  if(fail)setSync(`Cập nhật ${ok}, lỗi ${fail} repo (có thể đã xoá hoặc bị giới hạn lượt gọi)`,1);
+};
 $('#fUrl').addEventListener('input',autoFill);
 $('#fUrl').addEventListener('change',autoFill);
 

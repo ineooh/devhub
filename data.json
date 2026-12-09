@@ -69,18 +69,6 @@
         "go"
       ],
       "type": "repo"
-    },
-    {
-      "id": "ouxspg1a",
-      "fav": false,
-      "ts": 1796786301225,
-      "img": "",
-      "url": "https://github.com/microsoft/playwright-cli",
-      "title": "microsoft/playwright-cli",
-      "desc": "",
-      "cat": "llm",
-      "tags": [],
-      "type": "repo"
     }
   ]
 }

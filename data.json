@@ -124,6 +124,26 @@
       ],
       "type": "repo",
       "stars": 19709
+    },
+    {
+      "id": "rn57fap8",
+      "fav": false,
+      "ts": 1796797220625,
+      "img": "https://opengraph.githubassets.com/1/jamiepine/voicebox",
+      "stars": 62197,
+      "url": "https://github.com/jamiepine/voicebox",
+      "title": "jamiepine/voicebox",
+      "desc": "The open-source AI voice studio. Clone, dictate, create.",
+      "cat": "ml",
+      "tags": [
+        "ai",
+        "cuda",
+        "mlx",
+        "qwen3-tts",
+        "qwen3-tts-ui",
+        "python"
+      ],
+      "type": "repo"
     }
   ]
 }

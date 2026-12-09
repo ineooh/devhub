@@ -50,6 +50,25 @@
         "shell"
       ],
       "type": "repo"
+    },
+    {
+      "id": "01tl45th",
+      "fav": false,
+      "ts": 1796786193276,
+      "img": "https://opengraph.githubassets.com/1/JuliusBrussee/caveman",
+      "url": "https://github.com/juliusbrussee/caveman",
+      "title": "JuliusBrussee/caveman",
+      "desc": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable. · ★ 125.664",
+      "cat": "llm",
+      "tags": [
+        "ai",
+        "anthropic",
+        "caveman",
+        "claude",
+        "claude-code",
+        "go"
+      ],
+      "type": "repo"
     }
   ]
 }

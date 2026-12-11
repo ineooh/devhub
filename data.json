@@ -50,7 +50,7 @@
         "shell"
       ],
       "type": "repo",
-      "stars": 335099
+      "stars": 336066
     },
     {
       "id": "01tl45th",
@@ -70,7 +70,7 @@
         "go"
       ],
       "type": "repo",
-      "stars": 125672
+      "stars": 126072
     },
     {
       "id": "gekknra1",
@@ -88,7 +88,7 @@
         "git"
       ],
       "type": "repo",
-      "stars": 15732
+      "stars": 15886
     },
     {
       "id": "ikg6lv8x",
@@ -108,7 +108,7 @@
         "javascript"
       ],
       "type": "repo",
-      "stars": 127259
+      "stars": 128051
     },
     {
       "id": "zxni30ai",
@@ -123,14 +123,14 @@
         "agent"
       ],
       "type": "repo",
-      "stars": 19709
+      "stars": 19794
     },
     {
       "id": "rn57fap8",
       "fav": false,
       "ts": 1796797220625,
       "img": "https://opengraph.githubassets.com/1/jamiepine/voicebox",
-      "stars": 62197,
+      "stars": 62557,
       "url": "https://github.com/jamiepine/voicebox",
       "title": "jamiepine/voicebox",
       "desc": "The open-source AI voice studio. Clone, dictate, create.",
@@ -146,29 +146,9 @@
       "type": "repo"
     },
     {
-      "id": "w6sx73ct",
+      "id": "uyr0dxfu",
       "fav": false,
-      "ts": 1796963592701,
-      "img": "https://opengraph.githubassets.com/1/microsoft/TokenEconomizer",
-      "stars": 8725,
-      "url": "https://github.com/microsoft/TokenEconomizer",
-      "title": "microsoft/TokenEconomizer",
-      "desc": "Experience-Driven Black-Box Cost Control for Coding Agents",
-      "cat": "llm",
-      "tags": [
-        "agentic-ai",
-        "agentic-coding",
-        "ai-coding",
-        "ai-coding-assistant",
-        "anthropic",
-        "python"
-      ],
-      "type": "repo"
-    },
-    {
-      "id": "fl01qn7p",
-      "fav": false,
-      "ts": 1796963601884,
+      "ts": 1796963647445,
       "img": "https://opengraph.githubassets.com/1/Graphify-Labs/graphify",
       "stars": 159573,
       "url": "https://github.com/Graphify-Labs/graphify",

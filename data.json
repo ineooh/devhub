@@ -144,6 +144,26 @@
         "python"
       ],
       "type": "repo"
+    },
+    {
+      "id": "w6sx73ct",
+      "fav": false,
+      "ts": 1796963592701,
+      "img": "https://opengraph.githubassets.com/1/microsoft/TokenEconomizer",
+      "stars": 8725,
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "title": "microsoft/TokenEconomizer",
+      "desc": "Experience-Driven Black-Box Cost Control for Coding Agents",
+      "cat": "llm",
+      "tags": [
+        "agentic-ai",
+        "agentic-coding",
+        "ai-coding",
+        "ai-coding-assistant",
+        "anthropic",
+        "python"
+      ],
+      "type": "repo"
     }
   ]
 }

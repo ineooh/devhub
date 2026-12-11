@@ -164,6 +164,26 @@
         "python"
       ],
       "type": "repo"
+    },
+    {
+      "id": "fl01qn7p",
+      "fav": false,
+      "ts": 1796963601884,
+      "img": "https://opengraph.githubassets.com/1/Graphify-Labs/graphify",
+      "stars": 159573,
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "title": "Graphify-Labs/graphify",
+      "desc": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local determi…",
+      "cat": "llm",
+      "tags": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "python"
+      ],
+      "type": "repo"
     }
   ]
 }

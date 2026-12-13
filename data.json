@@ -184,6 +184,26 @@
         "python"
       ],
       "type": "repo"
+    },
+    {
+      "id": "yhdkv7xw",
+      "fav": false,
+      "ts": 1797147570337,
+      "img": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+      "stars": 119929,
+      "url": "https://github.com/Panniantong/agent-reach",
+      "title": "Panniantong/Agent-Reach",
+      "desc": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "cat": "tool",
+      "tags": [
+        "agent-infrastructure",
+        "ai-agent",
+        "ai-search",
+        "automation",
+        "bilibili",
+        "python"
+      ],
+      "type": "repo"
     }
   ]
 }

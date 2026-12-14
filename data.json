@@ -204,6 +204,22 @@
         "python"
       ],
       "type": "repo"
+    },
+    {
+      "id": "v2ai69zc",
+      "fav": false,
+      "ts": 1797237979649,
+      "img": "https://opengraph.githubassets.com/1/ChrisCompton/omniroute",
+      "stars": 1591,
+      "url": "https://github.com/ChrisCompton/omniroute",
+      "title": "ChrisCompton/omniroute",
+      "desc": "OmniRoute is an AI gateway for multi-provider LLMs: an OpenAI-compatible endpoint with smart routing, load balancing, retries, and fallbacks. Add policies, rate limits, caching, a…",
+      "cat": "llm",
+      "tags": [
+        "llm",
+        "openai"
+      ],
+      "type": "repo"
     }
   ]
 }

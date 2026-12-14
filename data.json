@@ -240,6 +240,26 @@
         "typescript"
       ],
       "type": "repo"
+    },
+    {
+      "id": "7sdtprxj",
+      "fav": false,
+      "ts": 1797246736038,
+      "img": "https://opengraph.githubassets.com/1/Moh4696/cinematic-skill",
+      "stars": 1876,
+      "url": "https://github.com/Moh4696/cinematic-skill",
+      "title": "Moh4696/cinematic-skill",
+      "desc": "Agent skill for narrated cinematic films built entirely from code.",
+      "cat": "llm",
+      "tags": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "documentary",
+        "explainer-video",
+        "python"
+      ],
+      "type": "repo"
     }
   ]
 }

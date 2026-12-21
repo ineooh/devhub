@@ -280,6 +280,26 @@
         "javascript"
       ],
       "type": "repo"
+    },
+    {
+      "id": "ockd1wwf",
+      "fav": false,
+      "ts": 1797838852361,
+      "img": "https://opengraph.githubassets.com/1/stablyai/orca",
+      "stars": 200244,
+      "url": "https://github.com/stablyai/orca",
+      "title": "stablyai/orca",
+      "desc": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "cat": "tool",
+      "tags": [
+        "ade",
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "typescript"
+      ],
+      "type": "repo"
     }
   ]
 }

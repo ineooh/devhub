@@ -260,6 +260,26 @@
         "python"
       ],
       "type": "repo"
+    },
+    {
+      "id": "ktwn7b4b",
+      "fav": false,
+      "ts": 1797838811014,
+      "img": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "stars": 43420,
+      "url": "https://github.com/mksglu/context-mode",
+      "title": "mksglu/context-mode",
+      "desc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi,…",
+      "cat": "agent",
+      "tags": [
+        "antigravity",
+        "claude",
+        "claude-code",
+        "claude-code-hooks",
+        "claude-code-plugins",
+        "javascript"
+      ],
+      "type": "repo"
     }
   ]
 }
